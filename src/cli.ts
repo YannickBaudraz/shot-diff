@@ -37,12 +37,22 @@ function options(values: Values, pages: Pages): Options {
 
 const program = new Command('shot-diff')
   .description(
-    `Writes <name>-before.png, with what the after page no longer has marked red, and
-<name>-after.png, with what it adds marked green. Each image has a band with its side and the
-title. Changes far apart get a pair each: <name>-1-before.png, <name>-1-after.png, and so on.
-With --unified, a pair whose changes are all removals is its before image alone, and one whose
-changes are all additions its after image alone: <name>.png (or <name>-1.png, and so on), its
-band saying Removed or Added instead of its side. A local file is a file:// URL.`,
+    [
+      [
+        'Writes <name>-before.png, with what the after page no longer has marked red,',
+        'and <name>-after.png, with what it adds marked green.',
+        'Each image has a band with its side and the title.',
+        'Changes far apart get a pair each: <name>-1-before.png, <name>-1-after.png, and so on.',
+      ],
+      [
+        'With --unified, a pair whose changes are all removals is its before image alone,',
+        'and one whose changes are all additions its after image alone:',
+        '<name>.png (or <name>-1.png, and so on), its band saying Removed or Added instead of its side.',
+        'A local file is a file:// URL.',
+      ],
+    ]
+      .map(paragraph => paragraph.join(' '))
+      .join('\n\n'),
   )
   .argument('<before-url>')
   .argument('<after-url>');
